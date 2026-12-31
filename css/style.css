@@ -58,6 +58,10 @@ ul { list-style: none; }
 .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s, visibility 1s; }
 .slide.on { opacity: 1; visibility: visible; }
 .slide .slide-pic { position: absolute; right: 0; top: 0; width: 74%; height: 100%; background-position: 66% 40%; -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 58%); mask-image: linear-gradient(90deg, transparent 4%, #000 58%); }
+.slide:nth-child(1) .slide-pic > img { object-position: 60% 72%; }
+.slide:nth-child(2) .slide-pic > img { object-position: 100% 22%; }
+@media (min-width: 861px) { .slide:nth-child(2) .slide-pic { -webkit-mask-image: linear-gradient(90deg, transparent 26%, rgba(0,0,0,.25) 44%, #000 66%); mask-image: linear-gradient(90deg, transparent 26%, rgba(0,0,0,.25) 44%, #000 66%); } } /* 글자와 의자가 겹치지 않도록 */
+.slide:nth-child(3) .slide-pic > img { object-position: 60% 78%; }
 .slide-text { position: absolute; left: max(calc((100% - var(--wrap)) / 2), 72px); top: 47%; transform: translateY(-50%); max-width: 720px; }
 .slide-text p { font-size: clamp(17px, 1.5vw, 22px); font-weight: 500; color: var(--brown-dark); margin-bottom: 18px; }
 .slide-text h1, .slide-text h2 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 4.3vw, 66px); line-height: 1.28; letter-spacing: -.03em; color: #5f4b36; }
@@ -75,7 +79,7 @@ ul { list-style: none; }
 .sec.cream { background: var(--cream); }
 #center, #equipment { background: var(--pale); } /* 특화센터 · 의료장비 : 흰 박스 없이 연한 회색 위에 */
 .sec-head { text-align: center; margin-bottom: 60px; }
-.sec-head .mark { width: 46px; margin: 0 auto 20px; filter: grayscale(1) sepia(.35) brightness(.72); }
+.sec-head .mark { width: 40px; margin: 0 auto 18px; filter: grayscale(1) sepia(.35) brightness(.72); }
 .sec-head p { font-size: 20px; color: var(--muted); margin-bottom: 8px; }
 .sec-head h2 { font-size: clamp(27px, 3.1vw, 42px); font-weight: 400; line-height: 1.35; letter-spacing: -.03em; color: var(--brown-dark); }
 .sec-head h2 b { font-weight: 700; }
@@ -95,7 +99,7 @@ ul { list-style: none; }
 
 /* ---------- 병원소개 ---------- */
 #about { padding-top: 0; }
-.intro { background: linear-gradient(115deg, #fdfcfa 45%, var(--cream)); padding: 130px 0 120px; }
+.intro { background: linear-gradient(115deg, #fdfcfa 45%, var(--cream)); --pb: 120px; padding: 130px 0 var(--pb); overflow-x: clip; }
 .intro > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 72px; align-items: center; }
 .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; letter-spacing: .16em; color: var(--brown); }
 .eyebrow::before { content: ""; width: 30px; height: 1px; background: #c3a17a; }
@@ -113,8 +117,11 @@ ul { list-style: none; }
 .letter h3 { font-size: clamp(23px, 2.2vw, 31px); font-weight: 600; line-height: 1.4; letter-spacing: -.03em; color: var(--brown-dark); margin: 26px 0 24px; }
 .letter > p:not(.letter-label) { font-size: 17px; line-height: 1.75; }
 .letter > p + p { margin-top: 16px; }
-.letter-sign { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; border-top: 1px solid var(--line); margin-top: 32px; padding-top: 28px; }
-.letter-sign img { height: 44px; width: auto; }
+.letter-sign { display: flex; flex-direction: column; gap: 16px; width: 250px; min-height: 250px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.letter-sign small { font-size: 13px; color: var(--muted); margin-top: auto; }
+/* 의사 사진 : 카드 오른쪽 아래에 겹치고, 발치는 영역 바닥에 맞춤 */
+.letter-doctors { position: absolute; right: -70px; bottom: calc(var(--pb) * -1 - 1px); height: 440px; width: auto; max-width: none; filter: drop-shadow(0 14px 22px rgba(62,51,42,.16)); pointer-events: none; }
+.letter-sign img { height: 44px; width: auto; align-self: flex-start; }
 .letter-sign p { font-size: 15px; line-height: 1.6; color: var(--muted); }
 .letter-sign b { display: block; font-size: 17px; color: var(--brown-dark); }
 .career { background: #edecea; color: #5f4b36; --fade: 240px; padding: 76px 0 calc(var(--fade) + 10px);
@@ -352,9 +359,9 @@ ul { list-style: none; }
   .slide-text h1, .slide-text h2 { font-size: clamp(28px, 8.4vw, 40px); }
   .hero-ctrl { left: 24px; bottom: 26px; gap: 12px; }
   .hero-bar { width: 84px; }
-  .intro { padding: 80px 0 72px; } .intro > .wrap { gap: 48px; }
+  .intro { --pb: 72px; padding: 80px 0 var(--pb); } .intro > .wrap { gap: 48px; }
   .intro-sub { font-size: 18px; margin-top: 20px; } .intro-quote { font-size: 17px; margin: 26px 0 24px; } .intro .chips li { font-size: 15px; padding: 7px 15px; }
-  .letter { padding: 40px 24px 34px; } .letter-label { font-size: 11px; } .letter-sign img { height: 38px; }
+  .letter { padding: 40px 24px 226px; } .letter-sign { width: auto; min-height: 0; } .letter-doctors { height: 290px; right: 50%; translate: 50%; } .letter-label { font-size: 11px; } .letter-sign img { height: 38px; }
   .career { --fade: 150px; padding: 56px 0 var(--fade); } .career dl { gap: 36px 0; } .career dl > div + div { padding-left: 18px; } .career dl > div:nth-child(3) { padding-left: 0; }
   .career dd { font-size: clamp(27px, 9.2vw, 46px); } .career dd i { margin-left: 3px; } .career dt { font-size: 15px; white-space: normal; word-break: keep-all; min-height: 3.2em; }
   .cards { flex-direction: column; height: auto; margin-top: -50px; gap: 14px; }
