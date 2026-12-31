@@ -13,9 +13,9 @@ window.SITE = {
   /* 사진 : images 폴더에 넣고 파일 경로를 적으면 "사진 준비 중" 자리에 표시됩니다
      예) doctorTae: "images/doctor-tae.jpg" */
   photos: {
-    hero1: "",          // 메인 배너 1 : 기본에 충실한 진료 (가로형 권장)
-    hero2: "",          // 메인 배너 2 : 위·대장내시경
-    hero3: "",          // 메인 배너 3 : 프라이빗 1인 수액실
+    hero1: "images/banner-1.webp",          // 메인 배너 1 : 기본에 충실한 진료 (가로형 권장)
+    hero2: "images/banner-2.webp",          // 메인 배너 2 : 위·대장내시경
+    hero3: "images/banner-3.webp",          // 메인 배너 3 : 프라이빗 1인 수액실
 
     doctorTae: "",      // 태기연 원장 프로필 (세로형 권장)
     doctorKang: "",     // 강은혜 원장 프로필 (세로형 권장)
