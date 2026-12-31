@@ -132,7 +132,9 @@ ul { list-style: none; }
 .card { position: relative; flex: 1 1 0; height: 90%; border-radius: var(--round); overflow: hidden; transition: flex-grow .5s, height .5s; }
 .card img { width: 100%; height: 100%; object-fit: cover; }
 .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(45,36,28,.1) 30%, rgba(45,36,28,.82)); }
-.card h3 { position: absolute; z-index: 1; inset: auto 20px 34px; text-align: center; color: #fff; font-family: var(--display); font-size: 26px; line-height: 1.4; }
+.card-text { position: absolute; z-index: 1; inset: auto 20px 28px 28px; color: #fff; word-break: keep-all; }
+.card-text h3 { font-size: 32px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.card-text p { font-size: 17px; font-weight: 500; line-height: 1.5; letter-spacing: -.02em; margin-top: 6px; }
 .card:hover { flex-grow: 1.35; height: 100%; }
 
 /* ---------- 의료진 ---------- */
@@ -357,7 +359,7 @@ ul { list-style: none; }
   .career dd { font-size: clamp(27px, 9.2vw, 46px); } .career dd i { margin-left: 3px; } .career dt { font-size: 15px; white-space: normal; word-break: keep-all; min-height: 3.2em; }
   .cards { flex-direction: column; height: auto; margin-top: -50px; gap: 14px; }
   .card, .card:hover { flex: none; width: 100%; height: 220px; }
-  .card h3 { font-size: 22px; bottom: 24px; }
+  .card-text { inset: auto 18px 20px 22px; } .card-text h3 { font-size: 27px; } .card-text p { font-size: 16px; margin-top: 3px; }
   .doctors, .center-card, .dept, .equip-item, .tour, .loc, .point { grid-template-columns: minmax(0, 1fr); }
   .doctor .ph { height: 600px; }
   .bio { padding: 26px 24px; font-size: 15px; }
